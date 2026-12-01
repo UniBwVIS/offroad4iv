@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Off-Road Autonomy: From Benchmarks to Deployment · IEEE IV 2027 Workshop</title>
+  <meta name="description" content="Full-day workshop at the IEEE Intelligent Vehicles Symposium 2027 in Perth, Australia, on off-road autonomy, with a mining challenge and the GOOSELoc ground-to-aerial localization challenge.">
+  <meta property="og:title" content="Off-Road Autonomy: From Benchmarks to Deployment">
+  <meta property="og:description" content="IEEE IV 2027 workshop, Perth. Industry track, research track and two challenge tracks: Mining Challenge and GOOSELoc.">
+  <meta property="og:image" content="assets/img/mine-turntable.webp">
+  <meta name="theme-color" content="#14303a">
+  <link rel="icon" type="image/svg+xml" href="assets/img/badge.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/style.css?v=10">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-brand" href="#top">
+      <img src="assets/img/badge.svg" alt="" width="34" height="34" style="border-radius:8px">
+      <span>Off-Road Autonomy</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#cfp">Call for Papers</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#challenge">Challenge</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO -->
+<header class="hero" id="top">
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <img class="hero-logo" src="assets/img/logo.svg" alt="Off-Road Autonomy" width="446" height="128">
+      <h1>From Benchmarks <span>to Deployment</span></h1>
+      <p class="sub">A full-day workshop at IEEE IV 2027 that brings mining, agriculture and defence industry together with academic research on vehicles that drive where there is no road, no map and no traffic rules.</p>
+      <div class="meta-row">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>June 15–18, 2027</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Perth, Australia</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Full day · hybrid</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="#cfp">Call for Papers
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#challenge">Join the Challenge</a>
+      </div>
+    </div>
+
+    <!-- two challenge tracks, auto-switching -->
+    <div class="show" id="show">
+      <div class="show-tabs" role="tablist" aria-label="Challenge tracks">
+        <button class="show-tab on" role="tab" aria-selected="true" data-slide="0"><small>Localization challenge</small><b>GOOSELoc</b><i></i></button>
+        <button class="show-tab" role="tab" aria-selected="false" data-slide="1"><small>Open challenge</small><b>Mining Challenge</b><i></i></button>
+      </div>
+      <div class="show-stage">
+        <!-- GOOSELoc: localize the vehicle in an aerial tile without GNSS -->
+        <div class="slide on" id="slide-loc" role="tabpanel" aria-label="GOOSELoc: the LiDAR sweep is matched to the aerial image to find the vehicle without GNSS">
+          <canvas id="loc" width="1024" height="1024"></canvas>
+          <span class="s-badge"><b>GOOSELoc</b> · ground-to-aerial</span>
+          <span class="s-status" id="loc-status">GNSS unavailable</span>
+          <figure class="s-pip" style="margin:0"><img src="assets/gooseloc/front.webp" alt="Front camera view of an unpaved track"><span>ground view</span></figure>
+          <div class="s-cap" id="loc-cap">Where is the vehicle?<br>LiDAR + cameras vs. 20 cm orthophoto</div>
+        </div>
+        <!-- Mining Challenge: one terrain map -->
+        <div class="slide mine-slide" id="slide-mine" role="tabpanel" aria-label="Mining Challenge: terrain map reconstructed from mine-site recordings">
+          <video src="assets/img/mine-turntable.mp4" poster="assets/img/mine-turntable.webp" muted loop playsinline preload="metadata" aria-label="Rotating terrain map from mine-site recordings, coloured by height"></video>
+          <div class="scan"></div>
+          <span class="s-badge"><b>Track 1</b> · working mine site</span>
+          <div class="s-cap"><b>Terrain map</b><br>coloured by height</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><div class="k">Feb 1, 2027</div><div class="v">Paper submission deadline</div></div>
+    <div class="fact"><div class="k">2 challenge tracks</div><div class="v">GOOSELoc &amp; Mining Challenge</div></div>
+    <div class="fact"><div class="k">Prize money</div><div class="v">sponsored by Epiroc</div></div>
+    <div class="fact"><div class="k">IEEE Xplore</div><div class="v">IV 2027 Workshops Proceedings</div></div>
+  </div>
+</div>
+
+<!-- ============================================================ ABOUT -->
+<section id="about">
+  <div class="wrap grid-2">
+    <div class="reveal">
+      <div class="eyebrow">About</div>
+      <h2>Off-road autonomy</h2>
+      <p class="lead">Most automated-driving research assumes a road, a map and traffic rules. Vehicles in mining, agriculture, defence, search and rescue and conservation usually have none of these.</p>
+      <p>Ground that carried a vehicle yesterday may be impassable after rain, and earthworks and seasons keep changing what a place looks like. The <strong>morning</strong> industry track brings operators and suppliers into the room; the <strong>afternoon</strong> research track has a keynote, papers, posters and the challenge results, timed so that Europe can join live.</p>
+      <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Western Australia operates one of the world's largest fleets of autonomous mining machines.</span></div>
+    </div>
+    <ul class="issues reveal">
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l5-9 4 5 3-4 6 8z"/><circle cx="17" cy="6" r="2"/></svg></span><div><b>Where can it drive?</b><span>Traversability must be estimated on the spot and depends on the vehicle.</span></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h7l2 6h2l2-6h7"/><path d="M4 18c2 0 2-1.5 4-1.5S10 18 12 18s2-1.5 4-1.5 2 1.5 4 1.5"/></svg></span><div><b>Edges, holes and water</b><span>Drops, ditches and deep puddles are hard to see and almost absent from road data.</span></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a4 4 0 0 1 3-6.5 5 5 0 0 1 9.5 1A3.5 3.5 0 0 1 18 15H6"/><path d="M5 19h2M10 19h2M15 19h2"/></svg></span><div><b>Obstacles and sensor noise</b><span>Fallen trees and animals block the way; dust, mud and steam corrupt camera and LiDAR.</span></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div><b>Localization in a changing scene</b><span>GNSS fails under canopy and in open pits; maps go out of date quickly.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ CALL FOR PAPERS + DATES -->
+<section class="cfp" id="cfp">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Call for papers</div>
+      <h2>Topics, submission and dates</h2>
+      <p class="lead">We invite original papers on autonomy for vehicles in unstructured, off-road environments. Topics include, but are not limited to:</p>
+    </div>
+    <div class="cfp-grid">
+      <ul class="topic-list reveal">
+        <li>Perception and scene understanding in unstructured environments</li>
+        <li>Perception in the presence of noise: dust, steam, mud, extreme weather</li>
+        <li>Traversability and terrain assessment</li>
+        <li>GPS-denied navigation and localization</li>
+        <li>Mapping and SLAM in changing environments</li>
+        <li>Motion planning and control off-road</li>
+        <li>Learning-based and end-to-end off-road autonomy</li>
+        <li>Safety, validation and human–machine interaction</li>
+        <li>Datasets, benchmarks and simulation</li>
+        <li>Applications in mining, agriculture, forestry, defence and beyond</li>
+      </ul>
+      <div class="sub-card reveal">
+        <h3>How to submit</h3>
+        <ul>
+          <li>Full-length papers in IEEE conference format via PaperCept</li>
+          <li>At least two single-blind reviews and a meta-review</li>
+          <li>Published in the IEEE IV 2027 Workshops Proceedings on IEEE Xplore</li>
+          <li>Every accepted paper shows a poster; selected papers give a talk</li>
+          <li>One author presents the poster on site in Perth</li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-amber" href="https://its.papercept.net/conferences/scripts/start.pl" target="_blank" rel="noopener">PaperCept</a>
+          <a class="btn btn-line" href="https://ieee-iv.org/2027/contributions/information-for-authors/" target="_blank" rel="noopener">Author info</a>
+        </div>
+      </div>
+    </div>
+    <ol class="timeline reveal" id="dates">
+      <li><div class="d">Jan 1, 2027</div><div class="l">Challenge data release, Codabench opens</div></li>
+      <li class="hl"><div class="d">Feb 1, 2027</div><div class="l">Paper submission deadline</div></li>
+      <li><div class="d">Mar 1, 2027</div><div class="l">Notification of acceptance</div></li>
+      <li><div class="d">Mar 15, 2027</div><div class="l">Camera-ready papers due</div></li>
+      <li class="hl"><div class="d">June 2027</div><div class="l">Workshop at IEEE IV 2027, Perth</div></li>
+    </ol>
+    <p class="note">Paper deadlines are 23:59 Pacific Time and follow the IEEE IV 2027 workshop track.</p>
+  </div>
+</section>
+
+<!-- ============================================================ PROGRAM -->
+<section id="program">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Program</div>
+      <h2>Industry in the morning, research in the afternoon</h2>
+      <p class="lead">14:00–17:00 in Perth is 08:00–11:00 in Central Europe, so the research track can be followed live from Europe.</p>
+    </div>
+    <div class="tracks">
+      <div class="track industry reveal">
+        <div class="track-head"><h3>Industry track</h3><span class="time">10:00 – 13:00</span></div>
+        <ul class="slots">
+          <li class="slot"><span class="t">10:00<small>10 min</small></span><div><div class="what">Opening</div><div class="who">Organizers</div></div></li>
+          <li class="slot"><span class="t">10:10<small>60 min</small></span><div><div class="what">Invited industry talks (2 × 30 min)</div><div class="who">TBA, operator or supplier</div></div></li>
+          <li class="slot break"><span class="t">11:10<small>30 min</small></span><div><div class="what">Coffee break</div></div></li>
+          <li class="slot"><span class="t">11:40<small>20 min</small></span><div><div class="what">The mine-site data and the Mining Challenge</div><div class="who">Organizers</div></div></li>
+          <li class="slot"><span class="t">12:00<small>60 min</small></span><div><div class="what">Panel: what off-road autonomy needs from research</div><div class="who">Operators, suppliers, agencies</div></div></li>
+        </ul>
+      </div>
+      <div class="track research reveal">
+        <div class="track-head"><h3>Research track</h3><span class="time">14:00 – 17:00</span></div>
+        <ul class="slots">
+          <li class="slot"><span class="t">14:00<small>40 min</small></span><div><div class="what">Keynote</div><div class="who">Teresa Vidal-Calleja, UTS</div></div></li>
+          <li class="slot"><span class="t">14:40<small>50 min</small></span><div><div class="what">Contributed talks 1–4</div><div class="who">10 min + 2 min Q&amp;A</div></div></li>
+          <li class="slot break"><span class="t">15:30<small>30 min</small></span><div><div class="what">Coffee break and poster session</div></div></li>
+          <li class="slot"><span class="t">16:00<small>50 min</small></span><div><div class="what">Challenge presentations and results</div><div class="who">Challenge teams</div></div></li>
+          <li class="slot"><span class="t">16:50<small>10 min</small></span><div><div class="what">Awards and close</div><div class="who">Organizers, Epiroc</div></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lunch reveal">
+      <span class="t">13:00 · 60 min</span>
+      <div><b>Lunch with hosted topic tables</b> · one research and one industry host per table; pick yours at registration.</div>
+    </div>
+    <div class="keynote-card reveal">
+      <div class="ph"><img src="assets/img/people/vidal-calleja.webp" alt="Teresa Vidal-Calleja" width="238" height="238" loading="lazy"></div>
+      <div>
+        <span class="role">Keynote · research track</span>
+        <h3>Teresa Vidal-Calleja</h3>
+        <div class="aff">Professor and Research Director, Robotics Institute, University of Technology Sydney</div>
+        <p>Robotic perception with alternative sensing, SLAM and continuous mapping, aerial–ground robot cooperation and autonomous navigation, with applications in mining, construction, manufacturing and livestock.</p>
+        <a class="more" href="https://profiles.uts.edu.au/Teresa.VidalCalleja" target="_blank" rel="noopener">profiles.uts.edu.au →</a>
+      </div>
+    </div>
+    <div class="speakers reveal">
+      <span class="lbl">Industry speakers:</span>
+      <span class="sp"><i>I</i>Industry talk · TBA</span>
+      <span class="sp"><i>I</i>Industry talk · TBA</span>
+    </div>
+    <p class="note">Tentative schedule, local time (AWST, UTC+8).</p>
+  </div>
+</section>
+
+<!-- ============================================================ CHALLENGE -->
+<section class="challenge" id="challenge">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Challenge</div>
+      <h2>Two tracks, real off-road data</h2>
+      <p class="lead">A leaderboard on GNSS-free localization and an open challenge with recordings from a working mine. Both datasets are deliberately small, so groups without large GPU budgets can compete.</p>
+      <div class="prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Epiroc sponsors prize money</div>
+    </div>
+    <div class="ch-grid">
+      <article class="ch-card reveal">
+        <span class="num">Track 1</span>
+        <h3>Mining Challenge</h3>
+        <p>Recordings from a working mine: berm building, pipe dragging and a drive through steam, with sensors on machine parts that move in different ways. A standard SLAM pipeline did not produce a consistent map. Build the best map you can and tell us what you learned.</p>
+        <ul class="kv">
+          <li><span>Format</span><span>No leaderboard: short report + presentation</span></li>
+          <li><span>Judged on</span><span>Map quality, insight, reproducibility</span></li>
+          <li><span>Jury</span><span>Organizers and industry engineers</span></li>
+          <li><span>Data</span><span>Released Jan 1, 2027</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-amber" href="#dates">Important dates</a>
+        </div>
+      </article>
+      <article class="ch-card reveal">
+        <span class="num">Track 2</span>
+        <h3>GOOSELoc Ground-to-Aerial Localization</h3>
+        <p>Estimate a vehicle's metric position and heading inside a geo-referenced aerial patch, without GNSS. 9,356 scenes around Munich over all four seasons, each with four surround cameras and a 128-beam LiDAR sweep paired with a 20 cm orthophoto.</p>
+        <ul class="kv">
+          <li><span>Metrics</span><span>Median position error (m), heading error (°)</span></li>
+          <li><span>Setting</span><span>North-aligned, ±10° heading prior</span></li>
+          <li><span>Platform</span><span>Codabench, public leaderboard, opens Jan 1, 2027</span></li>
+          <li><span>Report</span><span>Technical report from every placing team</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-amber" href="https://gooseloc.github.io" target="_blank" rel="noopener">GOOSELoc benchmark</a>
+          <a class="btn btn-line" href="https://arxiv.org/abs/2611.16162" target="_blank" rel="noopener">Paper</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ORGANIZERS -->
+<section class="organizers" id="organizers">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Organizers</div>
+      <h2>The team</h2>
+    </div>
+    <div class="orgs">
+      <div class="org reveal">
+        <div class="avatar"><img src="assets/img/people/deuser.webp" alt="Fabian Deuser" width="320" height="320" loading="lazy"></div>
+        <span class="tag">Primary contact</span>
+        <h3>Fabian Deuser</h3>
+        <div class="role">Doctoral researcher</div>
+        <div class="aff">University of the Bundeswehr Munich</div>
+        <a class="more" href="https://unibwvis.github.io/">unibwvis.github.io →</a>
+      </div>
+      <div class="org reveal">
+        <div class="avatar"><img src="assets/img/people/boeing.webp" alt="Adrian Boeing" width="320" height="320" loading="lazy"></div>
+        <span class="tag">Primary contact</span>
+        <h3>Adrian Boeing</h3>
+        <div class="role">Senior Lecturer</div>
+        <div class="aff">The University of Western Australia</div>
+        <a class="more" href="https://roblab.org" target="_blank" rel="noopener">roblab.org →</a>
+      </div>
+      <div class="org reveal">
+        <div class="avatar"><img src="assets/img/people/mortimer.webp" alt="Peter Mortimer" width="320" height="320" loading="lazy"></div>
+        <h3>Peter Mortimer</h3>
+        <div class="role">Doctoral researcher</div>
+        <div class="aff">University of the Bundeswehr Munich</div>
+        <a class="more" href="https://petermortimer.de/publications.html" target="_blank" rel="noopener">petermortimer.de →</a>
+      </div>
+      <div class="org reveal">
+        <div class="avatar"><img src="assets/img/people/quirke-brown.webp" alt="Kieran Quirke-Brown" width="320" height="320" loading="lazy"></div>
+        <h3>Kieran Quirke-Brown</h3>
+        <div class="role">Associate Lecturer</div>
+        <div class="aff">The University of Western Australia</div>
+        <a class="more" href="https://roblab.org" target="_blank" rel="noopener">roblab.org →</a>
+      </div>
+      <div class="org reveal">
+        <div class="avatar"><img src="assets/img/people/le.webp" alt="Anh Le" width="320" height="320" loading="lazy"></div>
+        <h3>Anh Le</h3>
+        <div class="role">Doctoral researcher</div>
+        <div class="aff">The University of Western Australia</div>
+        <a class="more" href="https://roblab.org" target="_blank" rel="noopener">roblab.org →</a>
+      </div>
+      <div class="org reveal">
+        <div class="avatar"><img src="assets/img/people/oswald.webp" alt="Norbert Oswald" width="320" height="320" loading="lazy"></div>
+        <h3>Norbert Oswald</h3>
+        <div class="role">Professor</div>
+        <div class="aff">University of the Bundeswehr Munich</div>
+        <a class="more" href="https://unibwvis.github.io/">unibwvis.github.io →</a>
+      </div>
+      <div class="org reveal">
+        <div class="avatar"><img src="assets/img/people/braunl.webp" alt="Thomas Bräunl" width="320" height="320" loading="lazy"></div>
+        <h3>Thomas Bräunl</h3>
+        <div class="role">Professor</div>
+        <div class="aff">The University of Western Australia</div>
+        <a class="more" href="https://roblab.org" target="_blank" rel="noopener">roblab.org →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="assets/img/badge.svg" alt="" width="44" height="44" style="border-radius:10px;margin-bottom:14px">
+      <h4>Off-Road Autonomy: From Benchmarks to Deployment</h4>
+      <p>Full-day workshop at the 38th IEEE Intelligent Vehicles Symposium (IV 2027), June 15–18, 2027, Perth, Australia.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>Fabian Deuser and Adrian Boeing (primary contacts)</li>
+        <li><a href="mailto:fabian.deuser@unibw.de">fabian.deuser@unibw.de</a></li>
+        <li><a href="mailto:adrian.boeing@uwa.edu.au">adrian.boeing@uwa.edu.au</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a href="https://ieee-iv.org/2027/" target="_blank" rel="noopener">IEEE IV 2027</a></li>
+        <li><a href="https://gooseloc.github.io" target="_blank" rel="noopener">GOOSELoc benchmark</a></li>
+        <li><a href="https://goose-dataset.de" target="_blank" rel="noopener">GOOSE dataset</a></li>
+        <li><a href="https://unibwvis.github.io/">UniBw VIS</a></li>
+        <li><a href="https://roblab.org" target="_blank" rel="noopener">UWA Robotics</a></li>
+      </ul>
+    </div>
+    <div class="fine">© 2027 Workshop organizers · Aerial imagery © Bayerische Vermessungsverwaltung (CC BY 4.0)</div>
+  </div>
+</footer>
+
+<script src="assets/main.js?v=10"></script>
+</body>
+</html>
